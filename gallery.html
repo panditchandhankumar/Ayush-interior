@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interior Design Gallery</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#3A3A3A',secondary:'#F5F5F5'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mobile.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+     @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Lobster&display=swap');
+:where([class^="ri-"])::before { content: "\f3c2"; }
+body {
+font-family: 'Poppins', sans-serif;
+overflow-x: hidden;
+}
+.hero-slider {
+position: relative;
+height: 80vh;
+overflow: hidden;
+}
+.slide {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+opacity: 0;
+transition: opacity 1.5s ease;
+background-size: cover;
+background-position: center;
+}
+.slide.active {
+opacity: 1;
+}
+.slide-overlay {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.4);
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+color: white;
+text-align: center;
+}
+.slider-nav {
+position: absolute;
+bottom: 30px;
+left: 0;
+right: 0;
+display: flex;
+justify-content: center;
+z-index: 10;
+}
+.slider-dot {
+width: 12px;
+height: 12px;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.5);
+margin: 0 6px;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+.slider-dot.active {
+background: white;
+transform: scale(1.2);
+}
+.slider-arrow {
+position: absolute;
+top: 50%;
+transform: translateY(-50%);
+width: 50px;
+height: 50px;
+display: flex;
+align-items: center;
+justify-content: center;
+background: rgba(255, 255, 255, 0.2);
+color: white;
+border-radius: full;
+cursor: pointer;
+z-index: 10;
+transition: all 0.3s ease;
+}
+.slider-arrow:hover {
+background: rgba(255, 255, 255, 0.4);
+}
+.slider-arrow.prev {
+left: 20px;
+}
+.slider-arrow.next {
+right: 20px;
+}
+.category-nav {
+position: sticky;
+top: 0;
+background: white;
+z-index: 20;
+padding: 15px 0;
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+.category-scroll {
+overflow-x: auto;
+scrollbar-width: none;
+-ms-overflow-style: none;
+}
+.category-scroll::-webkit-scrollbar {
+display: none;
+}
+.category-btn {
+white-space: nowrap;
+transition: all 0.3s ease;
+}
+.category-btn.active {
+background: #3A3A3A;
+color: white;
+}
+.gallery-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 24px;
+}
+.gallery-item {
+position: relative;
+overflow: hidden;
+border-radius: 8px;
+background: white;
+transform: translateZ(0);
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.gallery-item:hover {
+transform: translateY(-4px) translateZ(0);
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+z-index: 1;
+}
+.gallery-image {
+width: 100%;
+aspect-ratio: 4/3;
+object-fit: cover;
+transition: transform 0.5s ease;
+}
+.gallery-item:hover .gallery-image {
+transform: scale(1.05);
+}
+@media (max-width: 1024px) {
+.gallery-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+}
+@media (max-width: 640px) {
+.gallery-grid {
+grid-template-columns: 1fr;
+}
+.hero-slider {
+height: 60vh;
+}
+}
+</style>
+</head>
+<body>
+ <header class="header-main">
+        <div class="logo">
+          <img src="assects/designimg/logoAI2-removebg-preview.png" id="logoo" style="width: 25%;" alt="Ayush Interiors Logo"/>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="mobile-menu-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+<section class="hero-slider">
+<div class="slide active" style="background-image: url('https://readdy.ai/api/search-image?query=luxurious%20modern%20living%20room%20interior%20with%20elegant%20furniture%2C%20large%20windows%2C%20natural%20light%2C%20minimalist%20design%2C%20neutral%20color%20palette%2C%20high-end%20finishes%2C%20spacious%20and%20airy%20atmosphere%2C%20architectural%20details%2C%20designer%20lighting%20fixtures%2C%20clean%20lines&width=1920&height=1080&seq=1&orientation=landscape');">
+<div class="slide-overlay">
+<h1 class="text-5xl md:text-6xl font-bold mb-4">Transform Your Space</h1>
+<p class="text-xl md:text-2xl max-w-2xl mb-8">Discover elegant interior designs that reflect your personal style and elevate your living experience</p>
+<button class="bg-white text-primary px-8 py-3 rounded-button font-semibold hover:bg-opacity-90 transition-all whitespace-nowrap">
+Explore Designs
+</button>
+</div>
+</div>
+<div class="slide" style="background-image: url('https://readdy.ai/api/search-image?query=luxury%20kitchen%20interior%20with%20marble%20countertops%2C%20high-end%20appliances%2C%20custom%20cabinetry%2C%20pendant%20lighting%2C%20open%20concept%20design%2C%20chef-inspired%20features%2C%20elegant%20island%20with%20seating%2C%20natural%20light%2C%20sophisticated%20color%20palette%2C%20premium%20materials&width=1920&height=1080&seq=2&orientation=landscape');">
+<div class="slide-overlay">
+<h1 class="text-5xl md:text-6xl font-bold mb-4">Kitchens That Inspire</h1>
+<p class="text-xl md:text-2xl max-w-2xl mb-8">Create culinary masterpieces in beautifully designed spaces that combine functionality with style</p>
+<button class="bg-white text-primary px-8 py-3 rounded-button font-semibold hover:bg-opacity-90 transition-all whitespace-nowrap">
+View Kitchen Designs
+</button>
+</div>
+</div>
+<div class="slide" style="background-image: url('https://readdy.ai/api/search-image?query=luxurious%20master%20bedroom%20with%20king%20size%20bed%2C%20elegant%20headboard%2C%20premium%20bedding%2C%20ambient%20lighting%2C%20plush%20carpet%2C%20designer%20nightstands%2C%20large%20windows%20with%20stylish%20drapes%2C%20sophisticated%20color%20scheme%2C%20walk-in%20closet%20entrance%2C%20high-end%20furniture%20pieces&width=1920&height=1080&seq=3&orientation=landscape');">
+<div class="slide-overlay">
+<h1 class="text-5xl md:text-6xl font-bold mb-4">Dream Bedrooms</h1>
+<p class="text-xl md:text-2xl max-w-2xl mb-8">Experience ultimate relaxation in bedroom sanctuaries designed for comfort and tranquility</p>
+<button class="bg-white text-primary px-8 py-3 rounded-button font-semibold hover:bg-opacity-90 transition-all whitespace-nowrap">
+Explore Bedrooms
+</button>
+</div>
+</div>
+<div class="slider-nav">
+<div class="slider-dot active"></div>
+<div class="slider-dot"></div>
+<div class="slider-dot"></div>
+</div>
+<div class="slider-arrow prev rounded-full">
+<i class="ri-arrow-left-s-line ri-xl"></i>
+</div>
+<div class="slider-arrow next rounded-full">
+<i class="ri-arrow-right-s-line ri-xl"></i>
+</div>
+</section>
+<section class="category-nav">
+<div class="container mx-auto px-4">
+<div class="category-scroll">
+<div class="flex space-x-4">
+<button class="category-btn active flex items-center space-x-2 px-6 py-3 rounded-full bg-primary text-white !rounded-button whitespace-nowrap">
+<i class="ri-apps-line"></i>
+<span>All</span>
+</button>
+<button class="category-btn flex items-center space-x-2 px-6 py-3 rounded-full bg-secondary text-gray-700 hover:bg-gray-200 !rounded-button whitespace-nowrap">
+<i class="ri-fridge-line"></i>
+<span>Kitchen</span>
+</button>
+<button class="category-btn flex items-center space-x-2 px-6 py-3 rounded-full bg-secondary text-gray-700 hover:bg-gray-200 !rounded-button whitespace-nowrap">
+<i class="ri-sofa-line"></i>
+<span>Living Room</span>
+</button>
+<button class="category-btn flex items-center space-x-2 px-6 py-3 rounded-full bg-secondary text-gray-700 hover:bg-gray-200 !rounded-button whitespace-nowrap">
+<i class="ri-t-shirt-line"></i>
+<span>Wardrobe</span>
+</button>
+<button class="category-btn flex items-center space-x-2 px-6 py-3 rounded-full bg-secondary text-gray-700 hover:bg-gray-200 !rounded-button whitespace-nowrap">
+<i class="ri-hotel-bed-line"></i>
+<span>Master Bedroom</span>
+</button>
+<button class="category-btn flex items-center space-x-2 px-6 py-3 rounded-full bg-secondary text-gray-700 hover:bg-gray-200 !rounded-button whitespace-nowrap">
+<i class="ri-home-heart-line"></i>
+<span>Pooja Room</span>
+</button>
+<button class="category-btn flex items-center space-x-2 px-6 py-3 rounded-full bg-secondary text-gray-700 hover:bg-gray-200 !rounded-button whitespace-nowrap">
+<i class="ri-tv-line"></i>
+<span>TV Units</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<main class="container mx-auto px-4 py-12">
+<div class="gallery-grid">
+<!-- Kitchen 1 -->
+<div class="gallery-item">
+<img src="https://readdy.ai/api/search-image?query=modern%20luxury%20kitchen%20with%20white%20cabinets%2C%20marble%20countertops%2C%20island%20with%20seating%2C%20pendant%20lights%2C%20stainless%20steel%20appliances%2C%20hardwood%20floors%2C%20large%20windows%2C%20natural%20light%2C%20minimalist%20design%2C%20clean%20lines%2C%20high-end%20finishes&width=600&height=800&seq=4&orientation=portrait" alt="Modern Kitchen Design" class="gallery-image object-top">
+<div class="bg-white p-4 rounded-b-lg shadow-sm">
+<span class="text-sm font-medium text-primary bg-secondary/50 px-3 py-1 rounded-full">Kitchen</span>
+<h3 class="text-lg font-semibold mt-2">Contemporary Elegance Kitchen</h3>
+<p class="text-sm text-gray-500 mt-2">A modern kitchen featuring white cabinets, marble countertops, and a spacious island. Perfect blend of functionality and sophistication.</p>
+</div>
+</div>
+<!-- Living Room 1 -->
+<div class="gallery-item">
+<img src="https://readdy.ai/api/search-image?query=luxury%20living%20room%20with%20large%20sectional%20sofa%2C%20coffee%20table%2C%20designer%20lighting%2C%20floor-to-ceiling%20windows%2C%20city%20view%2C%20modern%20artwork%2C%20high%20ceilings%2C%20hardwood%20floors%2C%20area%20rug%2C%20minimalist%20design%2C%20neutral%20color%20palette&width=800&height=600&seq=5&orientation=landscape" alt="Modern Living Room" class="gallery-image object-top">
+<div class="gallery-overlay">
+<div class="bg-white p-4 rounded-b-lg shadow-sm">
+<span class="text-sm font-medium bg-white/20 px-3 py-1 rounded-full">Living Room</span>
+<h3 class="text-xl font-semibold mt-2">Urban Oasis Living Space</h3>
+<p class="text-sm text-gray-500 mt-2">A modern kitchen featuring white cabinets, marble countertops, and a spacious island. Perfect blend of functionality and sophistication.</p>
+</div>
+</div>
+</div>
+<!-- Master Bedroom 1 -->
+<div class="gallery-item">
+<img src="https://readdy.ai/api/search-image?query=luxurious%20master%20bedroom%20with%20king%20size%20bed%2C%20upholstered%20headboard%2C%20pendant%20lights%2C%20nightstands%2C%20walk-in%20closet%2C%20sitting%20area%2C%20large%20windows%2C%20elegant%20drapes%2C%20plush%20carpet%2C%20neutral%20color%20scheme%2C%20high-end%20furniture&width=600&height=800&seq=6&orientation=portrait" alt="Master Bedroom Design" class="gallery-image object-top">
+<div class="gallery-overlay">
+<div class="bg-white p-4 rounded-b-lg shadow-sm">
+<span class="text-sm font-medium bg-white/20 px-3 py-1 rounded-full">Master Bedroom</span>
+<h3 class="text-xl font-semibold mt-2">Serene Retreat Bedroom</h3>
+</div>
+</div>
+</div>
+<!-- TV Unit 1 -->
+<div class="gallery-item">
+<img src="https://readdy.ai/api/search-image?query=modern%20TV%20unit%20with%20floating%20shelves%2C%20hidden%20storage%2C%20LED%20backlighting%2C%20minimalist%20design%2C%20wall-mounted%2C%20clean%20lines%2C%20entertainment%20center%2C%20media%20console%2C%20contemporary%20living%20room%2C%20sleek%20finish%2C%20cable%20management&width=800&height=600&seq=7&orientation=landscape" alt="TV Unit Design" class="gallery-image object-top">
+<div class="gallery-overlay">
+<div class="bg-white p-4 rounded-b-lg shadow-sm">
+<span class="text-sm font-medium bg-white/20 px-3 py-1 rounded-full">TV Unit</span>
+<h3 class="text-xl font-semibold mt-2">Floating Entertainment Center</h3>
+</div>
+</div>
+</div>
+<!-- Wardrobe 1 -->
+<div class="gallery-item">
+<img src="https://readdy.ai/api/search-image?query=luxury%20walk-in%20wardrobe%20with%20custom%20cabinetry%2C%20island%2C%20glass%20display%20cases%2C%20LED%20lighting%2C%20full-length%20mirror%2C%20shoe%20racks%2C%20hanging%20sections%2C%20drawers%2C%20elegant%20hardware%2C%20organized%20storage%2C%20dressing%20area&width=600&height=800&seq=8&orientation=portrait" alt="Wardrobe Design" class="gallery-image object-top">
+<div class="gallery-overlay">
+<div class="bg-white p-4 rounded-b-lg shadow-sm">  
+<span class="text-sm font-medium bg-white/20 px-3 py-1 rounded-full">Wardrobe</span>
+<h3 class="text-xl font-semibold mt-2">Luxury Walk-in Closet</h3>
+</div>
+</div>
+</div>
+<!-- Pooja Room 1 -->
+<div class="gallery-item">
+<img src="https://readdy.ai/api/search-image?query=modern%20pooja%20room%20with%20wooden%20temple%2C%20marble%20flooring%2C%20backlit%20panel%2C%20decorative%20lighting%2C%20traditional%20elements%20with%20contemporary%20design%2C%20brass%20accents%2C%20carved%20details%2C%20peaceful%20atmosphere%2C%20spiritual%20space%2C%20elegant%20decor&width=800&height=600&seq=9&orientation=landscape" alt="Pooja Room Design" class="gallery-image object-top">
+<div class="gallery-overlay">
+<div class="bg-white p-4 rounded-b-lg shadow-sm">
+<span class="text-sm font-medium bg-white/20 px-3 py-1 rounded-full">Pooja Room</span>
+<h3 class="text-xl font-semibold mt-2">Contemporary Sacred Space</h3>
+</div>
+</div>
+</div>
+<!-- Kitchen 2 -->
+<div class="gallery-item">
+<img src="https://readdy.ai/api/search-image?query=industrial%20style%20kitchen%20with%20exposed%20brick%20wall%2C%20open%20shelving%2C%20concrete%20countertops%2C%20pendant%20lighting%2C%20stainless%20steel%20appliances%2C%20butcher%20block%20island%2C%20subway%20tile%20backsplash%2C%20vintage%20elements%2C%20modern%20fixtures&width=800&height=600&seq=10&orientation=landscape" alt="Industrial Kitchen Design" class="gallery-image object-top">
+<div class="gallery-overlay">
+<div class="bg-white p-4 rounded-b-lg shadow-sm">
+<span class="text-sm font-medium bg-white/20 px-3 py-1 rounded-full">Kitchen</span>
+<h3 class="text-xl font-semibold mt-2">Industrial Loft Kitchen</h3>
+</div>
+</div>
+</div>
+<!-- Living Room 2 -->
+<div class="gallery-item">
+<img src="https://readdy.ai/api/search-image?query=scandinavian%20living%20room%20with%20light%20wood%20floors%2C%20white%20walls%2C%20minimal%20furniture%2C%20natural%20textures%2C%20large%20windows%2C%20indoor%20plants%2C%20cozy%20textiles%2C%20simple%20decor%2C%20clean%20lines%2C%20functional%20design&width=600&height=800&seq=11&orientation=portrait" alt="Scandinavian Living Room" class="gallery-image object-top">
+<div class="gallery-overlay">
+<div class="bg-white p-4 rounded-b-lg shadow-sm">
+<span class="text-sm font-medium bg-white/20 px-3 py-1 rounded-full">Living Room</span>
+<h3 class="text-xl font-semibold mt-2">Scandinavian Simplicity</h3>
+</div>
+</div>
+</div>
+<!-- TV Unit 2 -->
+<div class="gallery-item">
+<img src="https://readdy.ai/api/search-image?query=luxury%20TV%20wall%20with%20marble%20panels%2C%20built-in%20fireplace%2C%20hidden%20storage%2C%20recessed%20lighting%2C%20custom%20millwork%2C%20elegant%20finish%2C%20sophisticated%20design%2C%20media%20wall%2C%20contemporary%20living%20room%2C%20high-end%20materials&width=800&height=600&seq=12&orientation=landscape" alt="Luxury TV Wall" class="gallery-image object-top">
+<div class="gallery-overlay">
+<div class="bg-white p-4 rounded-b-lg shadow-sm">
+<span class="text-sm font-medium bg-white/20 px-3 py-1 rounded-full">TV Unit</span>
+<h3 class="text-xl font-semibold mt-2">Marble Media Wall</h3>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-center mt-12">
+<button class="bg-primary text-white px-8 py-3 rounded-button font-medium hover:bg-opacity-90 transition-all flex items-center space-x-2 whitespace-nowrap">
+<span>Load More</span>
+<i class="ri-arrow-down-line"></i>
+</button>
+</div>
+ <section class="cta">
+      <div class="container">
+        <div class="cta-content">
+          <h2>Ready to Start Your Project?</h2>
+          <p>Let's create something amazing together</p>
+          <a href="contact.html" class="btn primary">Contact Us Today</a>
+        </div>
+      </div>
+    </section>
+</main>
+<footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="assects/designimg/logo.png" alt="Ayush Interiors Logo">
+                <p>Transforming spaces into beautiful experiences.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h3>Subscribe to Our Newsletter</h3>
+                <p>Stay updated with our latest projects and design tips.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email Address" required>
+                    <button type="submit" class="btn-small">Subscribe</button>
+                </form>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-envelope"></i> info@ayushinteriors.com</p>
+                <p><i class="fas fa-phone"></i> +91 9876543210</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Design Street, Creative City</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Ayush Interiors. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+// Hero Slider
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.slider-dot');
+const prevBtn = document.querySelector('.slider-arrow.prev');
+const nextBtn = document.querySelector('.slider-arrow.next');
+let currentSlide = 0;
+let slideInterval;
+function goToSlide(index) {
+slides.forEach(slide => slide.classList.remove('active'));
+dots.forEach(dot => dot.classList.remove('active'));
+currentSlide = (index + slides.length) % slides.length;
+slides[currentSlide].classList.add('active');
+dots[currentSlide].classList.add('active');
+}
+function nextSlide() {
+goToSlide(currentSlide + 1);
+}
+function prevSlide() {
+goToSlide(currentSlide - 1);
+}
+function startSlideshow() {
+slideInterval = setInterval(nextSlide, 5000);
+}
+function stopSlideshow() {
+clearInterval(slideInterval);
+}
+prevBtn.addEventListener('click', () => {
+prevSlide();
+stopSlideshow();
+startSlideshow();
+});
+nextBtn.addEventListener('click', () => {
+nextSlide();
+stopSlideshow();
+startSlideshow();
+});
+dots.forEach((dot, index) => {
+dot.addEventListener('click', () => {
+goToSlide(index);
+stopSlideshow();
+startSlideshow();
+});
+});
+startSlideshow();
+});
+document.addEventListener('DOMContentLoaded', function() {
+// Category Buttons
+const categoryBtns = document.querySelectorAll('.category-btn');
+categoryBtns.forEach(btn => {
+btn.addEventListener('click', () => {
+categoryBtns.forEach(b => b.classList.remove('active', 'bg-primary', 'text-white'));
+categoryBtns.forEach(b => b.classList.add('bg-secondary', 'text-gray-700'));
+btn.classList.remove('bg-secondary', 'text-gray-700');
+btn.classList.add('active', 'bg-primary', 'text-white');
+});
+});
+});
+</script>
+</body>
+</html>
